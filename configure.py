@@ -249,6 +249,14 @@ cflags_rel = [
     "-sdata2 0",
 ]
 
+cflags_game = [
+    *cflags_base,
+    "-O4,s",
+    "-use_lmw_stmw on",
+    "-func_align=16",
+    "-str pool",
+]
+
 config.linker_version = "Wii/1.7"
 
 
@@ -345,7 +353,16 @@ config.libs = [
     ]),
     DolphinLibWii("NWC24", [
         Object(NonMatching, "revolution/NWC24/NWC24System.c"),
-    ])
+    ]),
+    {
+        "lib": "infinity",
+        "mw_version": "Wii/1.7",
+        "cflags": cflags_game,
+        "progress_category": "game",
+        "objects": [
+            Object(NonMatching, "infinity/main.c")
+        ],
+    }
 ]
 
 

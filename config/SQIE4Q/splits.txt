@@ -13,6 +13,9 @@ Sections:
 	.data       type:data align:64
 	.bss        type:bss align:4096
 
+infinity/main.c:
+	.text       start:0x80008000 end:0x8000A318
+
 revolution/OS/OS.c:
 	.text       start:0x803AC540 end:0x803ADA20
 	.sbss       start:0x804BCF50 end:0x804BCF98
