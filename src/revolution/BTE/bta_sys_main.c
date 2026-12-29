@@ -24,8 +24,8 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
-#include <string.h> // memset
 
 #include "bt_trace.h"
 #include "bt_types.h" // BT_HDR
@@ -35,6 +35,9 @@
 #include "bta_sys.h"
 #include "gki.h"
 #include "ptim.h"
+
+#define IS_BTE
+#include <string.h> // memset
 
 #ifndef BTA_SYS_TIMER_PERIOD
 # define BTA_SYS_TIMER_PERIOD	1000

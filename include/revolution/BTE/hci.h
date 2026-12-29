@@ -25,8 +25,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "data_types.h"
 

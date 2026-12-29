@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h" // BTA_DM_REMOTE_DEVICE_NAME_LENGTH
 #include "bt_types.h"
@@ -36,6 +35,9 @@
 #include "bta_sys.h"
 #include "btm_api.h"
 #include "gki.h"
+
+#define IS_BTE
+#include <string.h>
 
 static tBTA_SYS_REG const bta_dm_reg =
 {

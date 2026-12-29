@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h" // BT_HDR
@@ -42,6 +41,9 @@
 #include "l2c_int.h"
 #include "sdp_api.h" // SDP_SUCCESS
 #include "utl.h" // utl_freebuf
+
+#define IS_BTE
+#include <string.h>
 
 static void bta_hh_sdp_cback(UINT16 result, UINT16 attr_mask,
                              tHID_DEV_SDP_INFO *sdp_rec);

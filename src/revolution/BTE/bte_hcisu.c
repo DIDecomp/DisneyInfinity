@@ -1,7 +1,5 @@
 #include "bte.h"
 
-#include <decomp.h> // int
-
 #include "data_types.h" // UINT16
 #include "gki_target.h" // BTU_TASK
 

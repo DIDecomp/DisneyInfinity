@@ -260,29 +260,29 @@ cflags_game = [
 
 config.linker_version = "Wii/1.7"
 
-cflags_dolphin_wii = [
+cflags_dolphin = [
     *cflags_base,
-    "-func_align 16",
     "-ipa file",
     "-fp_contract off",
     "-i include/stl/internal",
     "-i include/revolution/BTE",
 ]
-
 # Helper function for Dolphin libraries
-def DolphinLibWii(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
+def DolphinLibWii(lib_name: str, objects: List[Object], aligned: bool = True) -> Dict[str, Any]:
+    func_align = "16" if aligned else "4"
     return {
         "lib": lib_name,
         "mw_version": "Wii/1.0",
-        "cflags": cflags_dolphin_wii,
+        "cflags": [*cflags_dolphin, f"-func_align {func_align}"],
         "progress_category": "sdk",
         "objects": objects,
     }
-def DolphinLibGC(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
+def DolphinLibGC(lib_name: str, objects: List[Object], aligned: bool = True) -> Dict[str, Any]:
+    func_align = "16" if aligned else "4"
     return {
         "lib": lib_name,
         "mw_version": "GC/3.0a5.2",
-        "cflags": [*cflags_base, "-func_align 16"],
+        "cflags": [*cflags_dolphin, f"-func_align {func_align}"],
         "progress_category": "sdk",
         "objects": objects,
     }
@@ -395,7 +395,34 @@ config.libs = [
     ]),
     DolphinLibWii("BTE", [
         Object(Matching, "revolution/BTE/gki_buffer.c"),
+        Object(Matching, "revolution/BTE/gki_time.c"),
+        Object(Matching, "revolution/BTE/gki_ppc.c"),
+        Object(Matching, "revolution/BTE/hcisu_h2.c"),
+        Object(Matching, "revolution/BTE/uusb_ppc.c"),
+        Object(Matching, "revolution/BTE/bte_hcisu.c"),
+        Object(Matching, "revolution/BTE/bte_init.c"),
+        Object(Matching, "revolution/BTE/bte_logmsg.c"),
+        Object(Matching, "revolution/BTE/bte_main.c"),
+        Object(Matching, "revolution/BTE/btu_task1.c"),
     ]),
+    DolphinLibGC("BTE", [
+        Object(Matching, "revolution/BTE/bd.c"),
+        Object(Matching, "revolution/BTE/bta_dm_cfg.c"),
+        Object(Matching, "revolution/BTE/bta_hh_cfg.c"),
+        Object(Matching, "revolution/BTE/bta_sys_cfg.c"),
+        Object(Matching, "revolution/BTE/bta_sys_conn.c"),
+        Object(Matching, "revolution/BTE/bta_sys_main.c"),
+        Object(Matching, "revolution/BTE/ptim.c"),
+        Object(Matching, "revolution/BTE/utl.c"),
+        Object(Matching, "revolution/BTE/bta_dm_act.c"),
+        Object(Matching, "revolution/BTE/bta_dm_api.c"),
+        Object(Matching, "revolution/BTE/bta_dm_main.c"),
+        Object(Matching, "revolution/BTE/bta_dm_pm.c"),
+        Object(Matching, "revolution/BTE/bta_hh_act.c"),
+        Object(Matching, "revolution/BTE/bta_hh_api.c"),
+        Object(Matching, "revolution/BTE/bta_hh_main.c"),
+        Object(Matching, "revolution/BTE/bta_hh_utils.c"),
+    ], aligned=False),
     DolphinLibWii("NWC24", [
         Object(NonMatching, "revolution/NWC24/NWC24System.c"),
     ]),

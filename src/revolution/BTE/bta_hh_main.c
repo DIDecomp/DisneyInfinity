@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h" // BT_HDR
@@ -34,6 +33,9 @@
 #include "bd.h" // bdcpy
 #include "bta_hh_api.h"
 #include "hiddefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 #define BTA_HH_NUM_COLS			2
 

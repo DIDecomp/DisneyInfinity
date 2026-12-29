@@ -1,8 +1,5 @@
+#include "revolution/USB/usb.h"
 #include "uusb.h"
-
-#include <string.h>
-
-#include <decomp.h>
 
 #include "data_types.h"
 #include "gki_target.h"
@@ -13,9 +10,10 @@
 #include "l2c_int.h"
 
 #define IS_BTE
-#include <revolution.h>
-#include <private/usb.h>
-#include <private/ipc.h>
+#include <string.h>
+#include "revolution/private/iostypes.h"
+#include "revolution/OS.h"
+#include "revolution/USB.h"
 
 #undef NULL
 #define NULL	((void *)(0))
@@ -49,7 +47,7 @@ typedef struct
 	UINT8			at_0x38;
 	BUFFER_Q		intr_buffer_q;
 	UINT8			at_0x48;
-	char			pad8_[3];
+	char			pad8_[0x17];
 } tUUSB_CB;
 
 static void uusb_ReleaseCmdBufferPool(void);
@@ -58,14 +56,14 @@ static void uusb_CloseDeviceCB(long result, void *p_data);
 static void uusb_ReadIntrDataCB(long result, void *p_data);
 static void uusb_ReadBulkDataCB(long result, void *p_data);
 static void uusb_issue_bulk_read(void);
-static void uusb_issue_intr_read(void) NO_INLINE;
+static void uusb_issue_intr_read(void);
 static void uusb_WriteCtrlDataCB(long result, void *p_data);
 static void uusb_WriteBulkDataCB(long result, void *p_data);
 static long uusb_get_devId(int vid, int pid);
 
 static tUUSB_CB usb;
-unsigned char __uusb_ppc_stack1[0x1000] __attribute__((aligned(32)));
-unsigned char __uusb_ppc_stack2[0x1000] __attribute__((aligned(32)));
+unsigned char __uusb_ppc_stack1[0x1000] ALIGN(32);
+unsigned char __uusb_ppc_stack2[0x1000] ALIGN(32);
 
 // TODO: IOSFd, IOS_INVALID_FD
 UINT32 volatile wait4hci = TRUE;
@@ -307,7 +305,7 @@ static void uusb_issue_bulk_read(void)
 	// TODO: what is 0x28?
 	ret = IUSB_ReadBlkMsgAsync(usb.fd, usb.bulkEndpoint2,
 	                           GKI_get_buf_size(p_buf) - 0x28 - p_buf->offset,
-	                           p_buffer, uusb_ReadBulkDataCB, p_buf);
+	                           p_buffer, (USBCallback)uusb_ReadBulkDataCB, p_buf);
 
 	if (ret != 0)
 	{
@@ -336,7 +334,7 @@ static void uusb_issue_intr_read(void)
 
 	ret = IUSB_ReadIntrMsgAsync(usb.fd, usb.intrEndpoint1,
 	                            GKI_get_buf_size(p_buf) - 0x28 - p_buf->offset,
-	                            p_buffer, uusb_ReadIntrDataCB, p_buf);
+	                            p_buffer, (USBCallback)uusb_ReadIntrDataCB, p_buf);
 
 	if (ret != 0)
 	{
@@ -379,7 +377,7 @@ static void uusb_WriteCtrlDataCB(long result, void *p_data)
 	p_buffer = (UINT8 *)(p_buf + 1) + p_buf->offset;
 
 	ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, p_buf->len, p_buffer,
-	                             uusb_WriteCtrlDataCB, p_buf);
+	                             (USBCallback)uusb_WriteCtrlDataCB, p_buf);
 
 	if (ret < 0)
 	{
@@ -426,7 +424,7 @@ static void uusb_WriteBulkDataCB(long result, void *p_data)
 
 	p_buffer = (UINT8 *)(p_buf + 1) + p_buf->offset;
 	ret = IUSB_WriteBlkMsgAsync(usb.fd, usb.bulkEndpoint1, p_buf->len, p_buffer,
-	                            uusb_WriteBulkDataCB, p_buf);
+	                            (USBCallback)uusb_WriteBulkDataCB, p_buf);
 
 	if (ret < 0)
 	{
@@ -449,13 +447,13 @@ static long uusb_get_devId(int vid, int pid)
 	if (__ntd_ohci_init_flag == TRUE)
 	{
 		if (__ntd_ohci == 0)
-			ret = IUSB_OpenDeviceIds("oh0", vid, pid, &usb.fd);
+			ret = IUSB_OpenDeviceIds("oh0", vid, pid, (IPCResult *)&usb.fd);
 		else if (__ntd_ohci == 1)
-			ret = IUSB_OpenDeviceIds("oh1", vid, pid, &usb.fd);
+			ret = IUSB_OpenDeviceIds("oh1", vid, pid, (IPCResult *)&usb.fd);
 	}
 	else
 	{
-		ret = IUSB_OpenDeviceIds("oh1", vid, pid, &usb.fd);
+		ret = IUSB_OpenDeviceIds("oh1", vid, pid, (IPCResult *)&usb.fd);
 	}
 
 	if (0 <= ret)
@@ -468,7 +466,7 @@ void UUSB_Register(tUUSB *uusb)
 {
 	IOSError ret = 0;
 
-	memset(&usb, 0, sizeof usb);
+	memset(&usb, 0, sizeof usb - 0x14);
 
 	GKI_disable();
 
@@ -610,7 +608,7 @@ UINT16 UUSB_Write(UINT8 param_1, void *p_data, UINT16 len, void *param_4)
 		if (usb.at_0x48 < 5 && usb.intr_buffer_q.count == 0)
 		{
 			ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, len, p_buffer,
-			                             uusb_WriteCtrlDataCB, p_buf);
+			                             (USBCallback)uusb_WriteCtrlDataCB, p_buf);
 		}
 		else
 		{
@@ -661,7 +659,7 @@ UINT16 UUSB_Write(UINT8 param_1, void *p_data, UINT16 len, void *param_4)
 		if (usb.at_0x38 < 5 && usb.bulk_buffer_q.count == 0)
 		{
 			ret = IUSB_WriteBlkMsgAsync(usb.fd, usb.bulkEndpoint1, len,
-			                            p_buffer, uusb_WriteBulkDataCB, p_buf);
+			                            p_buffer, (USBCallback)uusb_WriteBulkDataCB, p_buf);
 		}
 		else
 		{
@@ -726,7 +724,7 @@ void UUSB_Close(void)
 			GKI_freebuf(GKI_dequeue(&usb.intr_buffer_q));
 	}
 
-	IUSB_CloseDeviceAsync(usb.fd, uusb_CloseDeviceCB, NULL);
+	IUSB_CloseDeviceAsync(usb.fd, (USBCallback)uusb_CloseDeviceCB, NULL);
 }
 
 void UUSB_Unregister(void)
