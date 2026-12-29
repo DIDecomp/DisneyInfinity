@@ -272,7 +272,8 @@ revolution/AXFX/AXFXHooks.c:
 	.sdata      start:0x804BC2C8 end:0x804BC2D0
 
 revolution/BTE/gki_buffer.c:
-	.text       start:0x803C2CF0 end:0x803C37F0
+	.text       start:0x803C2CF0 end:0x803C4190
+	.data       start:0x804EDB50 end:0x804EDC98
 
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x80460B24 end:0x80460B84
