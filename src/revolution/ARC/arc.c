@@ -1,3 +1,4 @@
+#include "revolution/types.h"
 #include <ctype.h>
 #include <revolution/ARC.h>
 #include <revolution/OS.h>
@@ -26,6 +27,7 @@ static BOOL isSame(const char* lhs, const char* rhs) {
 
     return FALSE;
 }
+
 
 static u32 myStrncpy(char* dst, char* src, u32 maxlen) {
     u32 i;
@@ -182,7 +184,7 @@ s32 ARCConvertPathToEntrynum(ARCHandle* handle, const char* path) {
 
         // If the name was delimited by a '/' rather than truncated.
         // This must be expressed as a ternary, and an enum cannot be used..
-        name_delimited_by_slash = (name_end[0] != '\0') ? 1 : 0;
+        name_delimited_by_slash = (!name_end[0]) ? 0 : 1;
         name_length = name_end - path;
 
         // Traverse all children of the parent.
@@ -229,6 +231,7 @@ s32 ARCConvertPathToEntrynum(ARCHandle* handle, const char* path) {
         path += name_length + 1;
     }
 }
+
 static u32 entryToPath(ARCHandle* handle, u32 entrynum, char* string,
                        u32 maxlen) {
     char* name;

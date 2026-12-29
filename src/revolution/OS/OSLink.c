@@ -1,3 +1,4 @@
+#include "revolution/OS/OSLink.h"
 #include "revolution/OS/OS.h"
 #include <revolution/OS.h>
 #include <string.h>
@@ -38,7 +39,7 @@
 OSModuleQueue __OSModuleInfoList : OS_BASE_CACHED | 0x30C8;
 const void* __OSStringTable : OS_BASE_CACHED | 0x30D0;
 
-void OSNotifyLink(OSModuleInfo* module) {}
+void OSNotifyLink(OSModuleInfo* newModule, OSModuleInfo* module) {}
 
 void OSSetStringTable(void* stringTable) {
     __OSStringTable = stringTable;
@@ -142,6 +143,8 @@ Found:
         ICInvalidateRange((void*)offset, siFlush->size);
     }
 
+    OSNotifyLink(&newModule->info, &module->info);
+
     return TRUE;
 }
 
@@ -234,7 +237,7 @@ static BOOL Link(OSModuleInfo* newModule, void* bss, BOOL fixed) {
 
     memset(bss, 0, moduleHeader->bssSize);
 
-    OSNotifyLink(newModule);
+    OSNotifyLink(newModule, NULL);
     return TRUE;
 }
 
@@ -363,7 +366,7 @@ BOOL OSUnlink(OSModuleInfo* oldModule) {
         Undo(moduleHeader, (OSModuleHeader*)moduleInfo);
     }
 
-    OSNotifyLink(oldModule);
+    OSNotifyLink(oldModule, NULL);
 
     if (__OSStringTable) {
         oldModule->nameOffset -= (u32)__OSStringTable;

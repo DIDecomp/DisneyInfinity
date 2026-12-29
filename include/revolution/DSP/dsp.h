@@ -1,6 +1,9 @@
 #ifndef RVL_SDK_DSP_H
 #define RVL_SDK_DSP_H
+
+#include "revolution/DSP/dsp_task.h"
 #include <revolution/types.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,6 +14,7 @@ typedef struct DSPTask;
 // General-purpose typedef
 typedef void* DSPMail;
 
+DSPTask* DSPCancelTask(DSPTask* task);
 BOOL DSPCheckMailToDSP(void);
 BOOL DSPCheckMailFromDSP(void);
 DSPMail DSPReadMailFromDSP(void);

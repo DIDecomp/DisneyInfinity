@@ -181,7 +181,7 @@ BOOL OSUnlink(OSModuleInfo* oldModule);
 OSModuleInfo* OSSearchModule(void* ptr, u32* section, u32* offset);
 
 // debugger notification
-void OSNotifyLink(OSModuleInfo* module);
+void OSNotifyLink(OSModuleInfo* newModule, OSModuleInfo* module);
 void OSNotifyUnlink(OSModuleInfo* module);
 
 #ifdef __cplusplus

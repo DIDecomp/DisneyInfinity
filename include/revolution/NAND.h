@@ -9,6 +9,9 @@ extern "C" {
 #include <revolution/NAND/NANDOpenClose.h>
 #include <revolution/NAND/nand.h>
 
+s32 NANDPrivateGetStatus(const char* path, NANDStatus* stat);
+s32 NANDSecretGetUsage(const char* path, u32* blocks, u32* inodes);
+
 #ifdef __cplusplus
 }
 #endif

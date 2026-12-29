@@ -1,12 +1,10 @@
 #ifndef RVL_SDK_OS_ERROR_H
 #define RVL_SDK_OS_ERROR_H
+#include "revolution/OS/OSContext.h"
 #include <revolution/types.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-// Forward declarations
-typedef struct OSContext;
 
 #define OSError(...) OSPanic(__FILE__, __LINE__, __VA_ARGS__)
 #define OSAssert(exp, ...)                                                     \

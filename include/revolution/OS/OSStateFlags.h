@@ -1,28 +1,18 @@
-#ifndef RVL_SDK_OS_STATE_FLAGS_H
-#define RVL_SDK_OS_STATE_FLAGS_H
-#include <revolution/types.h>
-#ifdef __cplusplus
-extern "C" {
-#endif
+#ifndef OSSTATEFLAGS_H
+#define OSSTATEFLAGS_H
 
-typedef struct OSStateFlags {
-    u32 checksum; // at 0x0
-    u8 BYTE_0x4;
-    u8 shutdown;  // at 0x5
-    u8 discState; // at 0x6
-    u8 BYTE_0x7;
-    u32 WORD_0x8;
-    u32 WORD_0xC;
-    u32 WORD_0x10;
-    u32 WORD_0x14;
-    u32 WORD_0x18;
-    u32 WORD_0x1C;
+#include "revolution/types.h"
+
+typedef struct {
+    u32 checkSum;
+    u8 lastBootApp;
+    u8 lastShutdown;
+    u8 lastDiscState;
+    u8 menuMode;
+    u8 reserved[24];
 } OSStateFlags;
 
-BOOL __OSWriteStateFlags(const OSStateFlags* state);
-BOOL __OSReadStateFlags(OSStateFlags* state);
+BOOL __OSWriteStateFlags(const OSStateFlags *);
+BOOL __OSReadStateFlags(OSStateFlags *);
 
-#ifdef __cplusplus
-}
-#endif
 #endif

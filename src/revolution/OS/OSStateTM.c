@@ -61,7 +61,7 @@ OSStateCallback OSSetResetCallback(OSStateCallback callback) {
     enabled = OSDisableInterrupts();
     old = ResetCallback;
 
-    if (callback != NULL) {
+    if (callback) {
         ResetCallback = callback;
     } else {
         ResetCallback = __OSDefaultResetCallback;
@@ -87,7 +87,7 @@ OSStateCallback OSSetPowerCallback(OSStateCallback callback) {
     enabled = OSDisableInterrupts();
     old = PowerCallback;
 
-    if (callback != NULL) {
+    if (callback) {
         PowerCallback = callback;
     } else {
         PowerCallback = __OSDefaultPowerCallback;
