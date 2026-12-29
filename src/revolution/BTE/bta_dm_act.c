@@ -24,10 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h" // APPL_TRACE
@@ -49,6 +46,9 @@
 #include "sdp_api.h"
 #include "sdpdefs.h"
 #include "wbt_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void bta_dm_disable_timer_cback(TIMER_LIST_ENT *p_tle);
 

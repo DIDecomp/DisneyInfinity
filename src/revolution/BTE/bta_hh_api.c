@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h"
@@ -37,6 +36,9 @@
 #include "bta_sys.h"
 #include "gki.h"
 #include "hiddefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void bta_hh_snd_write_dev(UINT8 dev_handle, UINT8 t_type, UINT8 param,
                                  UINT16 data, UINT8 rpt_id, BT_HDR *p_data);

@@ -1,8 +1,6 @@
 #ifndef BTE_UUSB_H
 #define BTE_UUSB_H
 
-#include <decomp.h>
-
 #include "data_types.h"
 
 #ifdef __cplusplus

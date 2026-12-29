@@ -24,10 +24,8 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
-#include <stddef.h>
-
-#include <decomp.h>
 
 #include "bt_types.h"
 #include "data_types.h"
@@ -41,10 +39,11 @@
 #include "rfc_int.h"
 #include "sdp_int.h"
 
-#include <revolution/types.h>
 
 #define IS_BTE
-#include <revolution.h>
+#include <stddef.h>
+#include <revolution/types.h>
+#include <revolution/OS.h>
 
 #if !defined(NDEBUG)
 # define BTU_TASK_TRACE(msg_)		\

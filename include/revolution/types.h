@@ -37,7 +37,10 @@ typedef volatile f64 vf64;
 typedef int UNKWORD;
 typedef void UNKTYPE;
 
+#ifndef IS_BTE
 enum { FALSE, TRUE };
+#endif
+
 typedef int BOOL;
 
 #endif

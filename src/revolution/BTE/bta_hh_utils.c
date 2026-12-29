@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h" // BD_ADDR
@@ -36,6 +35,9 @@
 #include "gki.h" // GKI_getbuf
 #include "hiddefs.h" // tHID_DEV_DSCP_INFO
 #include "utl.h" // utl_freebuf
+
+#define IS_BTE
+#include <string.h>
 
 #define BTA_HH_KB_CTRL_MASK		0x11
 #define BTA_HH_KB_SHIFT_MASK	0x22

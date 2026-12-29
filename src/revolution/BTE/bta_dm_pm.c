@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h" // BD_ADDR
@@ -37,6 +36,9 @@
 #include "btm_api.h"
 #include "gki.h" // GKI_getbuf
 #include "hcidefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void bta_dm_pm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id,
                             BD_ADDR peer_addr);

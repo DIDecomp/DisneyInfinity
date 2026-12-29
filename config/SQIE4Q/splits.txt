@@ -275,6 +275,123 @@ revolution/BTE/gki_buffer.c:
 	.text       start:0x803C2CF0 end:0x803C4190
 	.data       start:0x804EDB50 end:0x804EDC98
 
+revolution/BTE/gki_time.c:
+	.text       start:0x803C4190 end:0x803C4720
+
+revolution/BTE/gki_ppc.c:
+	.text       start:0x803C4720 end:0x803C4A30
+	.bss        start:0x80588900 end:0x805B13E0
+
+revolution/BTE/hcisu_h2.c:
+	.text       start:0x803C4A30 end:0x803C50F0
+	.sdata2     start:0x804859E8 end:0x804859F8
+	.rodata     start:0x804B7A10 end:0x804B7A28
+	.data       start:0x804EDC98 end:0x804EDD08
+	.bss        start:0x805B13E0 end:0x805B1420
+
+revolution/BTE/uusb_ppc.c:
+	.text       start:0x803C50F0 end:0x803C5D70
+	.sdata      start:0x804BC2D0 end:0x804BC2E0
+	.sbss       start:0x804BD210 end:0x804BD228
+	.bss        start:0x805B1420 end:0x805B3480
+
+revolution/BTE/bta_dm_cfg.c:
+	.sbss2      start:0x804864D0 end:0x804864D8
+	.rodata     start:0x804B7A28 end:0x804B7AB8
+	.sdata      start:0x804BC2E0 end:0x804BC2F8
+
+revolution/BTE/bta_hh_cfg.c:
+	.rodata     start:0x804B7AB8 end:0x804B7AC8
+	.sdata      start:0x804BC2F8 end:0x804BC308
+
+revolution/BTE/bta_sys_cfg.c:
+	.sdata2     start:0x804859F8 end:0x80485A00
+	.sdata      start:0x804BC308 end:0x804BC310
+
+revolution/BTE/bte_hcisu.c:
+	.text       start:0x803C5D70 end:0x803C5E40
+	.sbss       start:0x804BD228 end:0x804BD230
+
+revolution/BTE/bte_init.c:
+	.text       start:0x803C5E40 end:0x803C5E70
+
+revolution/BTE/bte_logmsg.c:
+	.text       start:0x803C5E70 end:0x803C6010
+	.sdata      start:0x804BC310 end:0x804BC318
+	.bss        start:0x805B3480 end:0x805B3C60
+
+revolution/BTE/bte_main.c:
+	.text       start:0x803C6010 end:0x803C6180
+	.sdata      start:0x804BC318 end:0x804BC320
+	.sbss       start:0x804BD230 end:0x804BD238
+	.bss        start:0x805B3C60 end:0x805B4C90
+
+revolution/BTE/btu_task1.c:
+	.text       start:0x803C6180 end:0x803C65C4
+	.sdata      start:0x804BC320 end:0x804BC328
+	.sbss       start:0x804BD238 end:0x804BD240
+	.bss        start:0x805B4C90 end:0x805B4D18
+
+revolution/BTE/bd.c:
+	.text       start:0x803C65C4 end:0x803C6698
+	.sbss2      start:0x804864D8 end:0x804864E0
+
+revolution/BTE/bta_sys_conn.c:
+	.text       start:0x803C6698 end:0x803C68EC
+
+revolution/BTE/bta_sys_main.c:
+	.text       start:0x803C68EC end:0x803C6B30
+	.sbss       start:0x804BD240 end:0x804BD248
+	.data       start:0x804EDD08 end:0x804EDD40
+	.bss        start:0x805B4D18 end:0x805B4DA8
+
+revolution/BTE/ptim.c:
+	.text       start:0x803C6B30 end:0x803C6D10
+
+revolution/BTE/utl.c:
+	.text       start:0x803C6D10 end:0x803C6D54
+
+revolution/BTE/bta_dm_act.c:
+	.text       start:0x803C6D54 end:0x803C9090
+	.sdata2     start:0x80485A00 end:0x80485A08
+	.rodata     start:0x804B7AC8 end:0x804B7B70
+	.data       start:0x804EDD40 end:0x804EDE80
+	.bss        start:0x805B4DA8 end:0x805B4DD8
+
+revolution/BTE/bta_dm_api.c:
+	.text       start:0x803C9090 end:0x803C94FC
+	.sdata2     start:0x80485A08 end:0x80485A18
+
+revolution/BTE/bta_dm_main.c:
+	.text       start:0x803C94FC end:0x803C965C
+	.rodata     start:0x804B7B70 end:0x804B7C98
+	.bss        start:0x805B4DD8 end:0x805B4F58
+
+revolution/BTE/bta_dm_pm.c:
+	.text       start:0x803C965C end:0x803CA078
+	.data       start:0x804EDE80 end:0x804EDED0
+	.bss        start:0x805B4F58 end:0x805B4F88
+
+revolution/BTE/bta_hh_act.c:
+	.text       start:0x803CA078 end:0x803CB7C0
+	.sdata      start:0x804BC328 end:0x804BC330
+	.data       start:0x804EDED0 end:0x804EE3C8
+
+revolution/BTE/bta_hh_api.c:
+	.text       start:0x803CB7C0 end:0x803CBB90
+	.sdata2     start:0x80485A18 end:0x80485A20
+	.data       start:0x804EE3C8 end:0x804EE3F8
+
+revolution/BTE/bta_hh_main.c:
+	.text       start:0x803CBB90 end:0x803CC0E4
+	.rodata     start:0x804B7C98 end:0x804B7D20
+	.data       start:0x804EE3F8 end:0x804EE6D8
+	.bss        start:0x805B4F88 end:0x805B51B8
+
+revolution/BTE/bta_hh_utils.c:
+	.text       start:0x803CC0E4 end:0x803CC490
+	.data       start:0x804EE6D8 end:0x804EE998
+
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x80460B24 end:0x80460B84
 	.sbss       start:0x804BD708 end:0x804BD710

@@ -24,8 +24,8 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
-#include <string.h>
 
 #include "data_types.h"
 #include "gki_target.h"
@@ -33,10 +33,11 @@
 #include "gki_common.h"
 #include "gki_int.h"
 
-#include <revolution/types.h>
 
 #define IS_BTE
-#include <revolution.h>
+#include <string.h>
+#include <revolution/types.h>
+#include "revolution/OS/OSInterrupt.h"
 
 static UINT8 GKI_init_btu_task(UINT8 task_id);
 
@@ -199,9 +200,6 @@ INT8 *GKI_map_taskname(UINT8 task_id)
 
 void GKI_enable(void)
 {
-	if (gki_cb.os.int_index == 0)
-		ASSERTLINE(gki_cb.os.int_index == 0, 586);
-
 	--gki_cb.os.int_index;
 
 	OSRestoreInterrupts(gki_cb.os.int_state[gki_cb.os.int_index]);
@@ -210,10 +208,6 @@ void GKI_enable(void)
 void GKI_disable(void)
 {
 	BOOL intrStatus;
-
-	// NOTE the ge compare vs. gt compare
-	if (gki_cb.os.int_index >= MAX_INT_STATE)
-		ASSERTLINE(gki_cb.os.int_index > MAX_INT_STATE, 611);
 
 	intrStatus = OSDisableInterrupts();
 

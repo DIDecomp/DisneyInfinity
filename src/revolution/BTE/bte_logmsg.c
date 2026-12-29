@@ -24,15 +24,16 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
-#include <stdarg.h>
-#include <stdio.h>
 
 #include "bt_trace.h"
 #include "data_types.h" // UINT32
 
 #define IS_BTE
-#include <revolution.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <revolution/OS.h>
 
 #define BTE_LOG_BUF_SIZE	2000
 

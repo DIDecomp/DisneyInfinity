@@ -24,10 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <stddef.h> // NULL
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "data_types.h"
 
@@ -38,7 +35,8 @@
 #include "uusb.h" // wait4hci
 
 #define IS_BTE
-#include <revolution.h>
+#include <revolution/OS.h>
+#include <stddef.h> // NULL
 
 static void BTE_InitSys(void);
 static void bta_register_os_callbacks(void);
@@ -47,7 +45,7 @@ static void BTUInterruptHandler(OSAlarm *alarm, OSContext *context);
 static void BTE_BringUpStack(void);
 
 static OSAlarm _bte_alarm;
-unsigned char __BTUInterruptHandlerStack[0x1000] ALIGN32;
+unsigned char __BTUInterruptHandlerStack[0x1000] ALIGN(32);
 
 static tHCI_CFG bte_hcisu_h2_cfg =
 {
@@ -69,7 +67,7 @@ static void bta_register_os_callbacks(void)
 {
 	OSCreateAlarm(&_bte_alarm);
 
-	OSSetPeriodicAlarm(&_bte_alarm, OSGetTime(), OSMillisecondsToTicks(2),
+	OSSetPeriodicAlarm(&_bte_alarm, OSGetTime(), OS_MSEC_TO_TICKS(2),
 	                   &BTUInterruptHandler);
 }
 
@@ -90,8 +88,8 @@ static void BTUInterruptHandler(OSAlarm *alarm, OSContext *context)
 	start = __OSGetSystemTime();
 #endif
 
-	OSSwitchFiber((u32)btu_task_msg_handler,
-	              (u32)(__BTUInterruptHandlerStack
+	OSSwitchFiber(btu_task_msg_handler,
+	              (__BTUInterruptHandlerStack
 	                  + sizeof __BTUInterruptHandlerStack));
 
 #if !defined(NDEBUG)

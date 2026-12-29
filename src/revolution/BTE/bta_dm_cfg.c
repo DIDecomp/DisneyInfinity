@@ -25,6 +25,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 
@@ -118,7 +119,7 @@ tBTM_PM_PWR_MD const bta_dm_pm_md[] =
 	{800, 400, 0, 0, BTM_PM_MD_PARK},
 };
 
-tBTA_DM_CFG *p_bta_dm_cfg = (tBTA_DM_CFG *)&bta_dm_cfg;
+// tBTA_DM_CFG *p_bta_dm_cfg = (tBTA_DM_CFG *)&bta_dm_cfg;
 tBTA_DM_RM *p_bta_dm_rm_cfg = (tBTA_DM_RM *)bta_dm_rm_cfg;
 tBTA_DM_COMPRESS *p_bta_dm_compress_cfg =
 	(tBTA_DM_COMPRESS *)bta_dm_compress_cfg;

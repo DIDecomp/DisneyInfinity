@@ -24,10 +24,9 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo */
 
 #include <stddef.h>
-
-#include <decomp.h>
 
 #include "bt_trace.h"
 #include "bt_types.h"
@@ -76,8 +75,7 @@ typedef struct
 	UINT8		at_0x1e;		// 0x1e
 	UINT8		at_0x1f;		// 0x1f
 	UINT8		at_0x20;		// 0x20
-	char		pad5_[2];		// 0x21
-	/* 1 byte padding */
+	char        unused_0x21[0x1F];
 } tHCISU_H2_CB; // size 0x24
 
 // forgotten to be given internal linkage? these aren't used anywhere else
