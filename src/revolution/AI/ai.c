@@ -2,8 +2,7 @@
 #include <revolution/DSP.h>
 #include <revolution/OS.h>
 
-const char* __AIVersion =
-    "<< RVL_SDK - AI \trelease build: Nov 30 2006 03:26:11 (0x4199_60831) >>";
+const char* __AIVersion = "<< RVL_SDK - AI \trelease build: Aug 23 2010 17:29:47 (0x4302_145) >>";
 
 static AIDMACallback __AID_Callback;
 
@@ -57,8 +56,14 @@ void AIInitDMA(void* buffer, u32 length) {
 
 void AIStartDMA(void) { DSP_HW_REGS[DSP_AI_DMA_CSR] |= DSP_AI_DMA_CSR_PLAY; }
 
+void AIStopDMA(void) { DSP_HW_REGS[DSP_AI_DMA_CSR] &= ~DSP_AI_DMA_CSR_PLAY; }
+
 u32 AIGetDMABytesLeft(void) {
     return (DSP_HW_REGS[DSP_AI_DMA_BYTES_LEFT] & 0x7FFF) * 32;
+}
+
+u32 AIGetDMAStartAddr(void) {
+    return (u32)((DSP_HW_REGS[DSP_AI_DMA_START_H] & ~0xE000) << 16) | (DSP_HW_REGS[DSP_AI_DMA_START_L] & 0xFFE0);
 }
 
 void AISetDSPSampleRate(u32 rate) {
@@ -80,6 +85,14 @@ void AISetDSPSampleRate(u32 rate) {
 
 u32 AIGetDSPSampleRate(void) {
     return ((AI_HW_REGS[AI_AICR] & AI_AICR_SAMPLERATE) >> 6) ^ 1;
+}
+
+u32 AIGetDMALength(void) {
+    return (DSP_HW_REGS[DSP_AI_DMA_CSR] & 0x7FFF) << 5;
+}
+
+BOOL AICheckInit(void) {
+    return __AI_init_flag;
 }
 
 void AIInit(void* stack) {
@@ -153,11 +166,11 @@ static asm void __AICallbackStackSwitch(register AIDMACallback callback) {
     lis r5, __CallbackStack@ha
     addi r5, r5, __CallbackStack@l
     lwz r1, 0(r5)
-        
+
     subi r1, r1, 0x8
     mtlr r31
     blrl
-    
+
     lis r5, __OldStack@ha
     addi r5, r5, __OldStack@l
     lwz r1, 0(r5)

@@ -10,6 +10,8 @@ extern "C" {
 #include <revolution/DVD/dvdfs.h>
 #include <revolution/DVD/dvdidutils.h>
 
+DVDDiskID* DVDGetCurrentDiskID(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -27,6 +27,7 @@ typedef struct {
     u32 limit;
 } ESLpEntry;
 
+#pragma pack(push , 4)
 typedef struct {
     ESVersion version;
     ESTicketId ticketID;
@@ -42,6 +43,7 @@ typedef struct {
     ESCidxMask cidxMask;
     ESLpEntry limits[8];
 } ESTicketView;
+#pragma pack(pop)
 
 typedef struct ESTmdViewHeader {
     ESVersion version;

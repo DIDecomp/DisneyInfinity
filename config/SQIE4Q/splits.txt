@@ -13,8 +13,12 @@ Sections:
 	.data       type:data align:64
 	.bss        type:bss align:4096
 
+infinity/unk_008000.c:
+	.text       start:0x80008000 end:0x800082C0
+
 infinity/main.c:
-	.text       start:0x80008000 end:0x8000A318
+	.text       start:0x800082C0 end:0x8000A318
+	.rodata     start:0x80486558 end:0x80486630
 
 revolution/OS/OS.c:
 	.text       start:0x803AC540 end:0x803ADA20
@@ -63,9 +67,15 @@ revolution/OS/OSFatal.c:
 
 revolution/OS/OSFont.c:
 	.text       start:0x803B2070 end:0x803B3350
+	.sdata2     start:0x804858D8 end:0x804858E0
+	.sdata      start:0x804BC278 end:0x804BC280
+	.sbss       start:0x804BCFC0 end:0x804BCFD0
+	.data       start:0x804DCE50 end:0x804DD960
 
 revolution/OS/OSInterrupt.c:
 	.text       start:0x803B3350 end:0x803B3B20
+	.sbss       start:0x804BCFD0 end:0x804BCFE8
+	.data       start:0x804DD960 end:0x804DD990
 
 revolution/OS/OSLink.c:
 	.text       start:0x803B3B20 end:0x803B4570
@@ -145,15 +155,124 @@ revolution/OS/OSStateFlags.c:
 	.bss        start:0x80572EE0 end:0x80572F00
 
 revolution/OS/OSNet.c:
-	.text       start:0x803BA580 end:0x803BA640
-	.data       start:0x804EA440 end:0x804EA4E8
-
-revolution/NWC24/NWC24System.c:
-	.text       start:0x803BA640 end:0x803BA9D0
+	.text       start:0x803BA580 end:0x803BAB20
 	.sdata      start:0x804BC298 end:0x804BC2A0
 	.sbss       start:0x804BD068 end:0x804BD078
-	.data       start:0x804EA4E8 end:0x804EA590
-	.bss        start:0x80572F00 end:0x80572F60
+	.data       start:0x804EA440 end:0x804EA5A8
+	.bss        start:0x80572F00 end:0x80572FC0
+
+revolution/OS/OSNandbootInfo.c:
+	.text       start:0x803BAB20 end:0x803BAD30
+	.data       start:0x804EA5A8 end:0x804EA5C8
+
+revolution/OS/OSPlayTime.c:
+	.text       start:0x803BAD30 end:0x803BB510
+	.sdata2     start:0x804858E0 end:0x804858F0
+	.sdata      start:0x804BC2A0 end:0x804BC2A8
+	.sbss       start:0x804BD078 end:0x804BD090
+	.data       start:0x804EA5C8 end:0x804EA608
+	.bss        start:0x80572FC0 end:0x80572FF0
+
+revolution/NET/crc.c:
+	.text       start:0x803BB510 end:0x803BB650
+	.rodata     start:0x804B79D0 end:0x804B7A10
+
+revolution/OS/OSLaunch.c:
+	.text       start:0x803BB650 end:0x803BB860
+
+revolution/AI/ai.c:
+	.text       start:0x803BB8B0 end:0x803BBE80
+	.sdata      start:0x804BC2A8 end:0x804BC2B0
+	.sbss       start:0x804BD090 end:0x804BD0D0
+	.data       start:0x804EA608 end:0x804EA650
+
+revolution/ARC/arc.c:
+	.text       start:0x803BBE80 end:0x803BC860
+	.sdata      start:0x804BC2B0 end:0x804BC2B8
+	.data       start:0x804EA650 end:0x804EA6C0
+
+revolution/AX/AX.c:
+	.text       start:0x803BC860 end:0x803BC920
+	.sdata      start:0x804BC2B8 end:0x804BC2C0
+	.sbss       start:0x804BD0D0 end:0x804BD0D8
+	.data       start:0x804EA6C0 end:0x804EA708
+
+revolution/AX/AXAlloc.c:
+	.text       start:0x803BC920 end:0x803BCE20
+	.sbss       start:0x804BD0D8 end:0x804BD0E0
+	.bss        start:0x80572FF0 end:0x805730F0
+
+revolution/AX/AXAux.c:
+	.text       start:0x803BCE20 end:0x803BD6A0
+	.sbss       start:0x804BD0E0 end:0x804BD128
+	.bss        start:0x80573100 end:0x80576280
+
+revolution/AX/AXCL.c:
+	.text       start:0x803BD6A0 end:0x803BE180
+	.sbss       start:0x804BD128 end:0x804BD150
+	.bss        start:0x80576280 end:0x80576380
+
+revolution/AX/AXOut.c:
+	.text       start:0x803BE180 end:0x803BEA00
+	.sbss       start:0x804BD150 end:0x804BD190
+	.bss        start:0x80576380 end:0x80577180
+
+revolution/AX/AXSPB.c:
+	.text       start:0x803BEA00 end:0x803BEE40
+	.sbss       start:0x804BD190 end:0x804BD1E0
+	.bss        start:0x80577180 end:0x80577200
+
+revolution/AX/AXVPB.c:
+	.text       start:0x803BEE40 end:0x803C01C0
+	.sdata2     start:0x804858F0 end:0x80485910
+	.sbss       start:0x804BD1E0 end:0x804BD200
+	.data       start:0x804EA708 end:0x804EA798
+	.bss        start:0x80577200 end:0x80588900
+
+revolution/AX/AXComp.c:
+	.data       start:0x804EA7A0 end:0x804EB760
+
+revolution/AX/DSPCode.c:
+	.sdata      start:0x804BC2C0 end:0x804BC2C8
+	.data       start:0x804EB760 end:0x804ED760
+
+revolution/AX/AXProf.c:
+	.text       start:0x803C01C0 end:0x803C0200
+	.sbss       start:0x804BD200 end:0x804BD210
+
+revolution/AXFX/AXFXReverbHi.c:
+	.text       start:0x803C0200 end:0x803C02B0
+	.sdata2     start:0x80485910 end:0x80485918
+
+revolution/AXFX/AXFXReverbHiDpl2.c:
+	.text       start:0x803C02B0 end:0x803C03A0
+	.sdata2     start:0x80485918 end:0x80485920
+
+revolution/AXFX/AXFXReverbHiExp.c:
+	.text       start:0x803C03A0 end:0x803C11D0
+	.sdata2     start:0x80485920 end:0x80485960
+	.data       start:0x804ED760 end:0x804ED900
+
+revolution/AXFX/AXFXReverbHiExpDpl2.c:
+	.text       start:0x803C11D0 end:0x803C20C0
+	.sdata2     start:0x80485960 end:0x804859A0
+	.data       start:0x804ED900 end:0x804EDAC0
+
+revolution/AXFX/AXFXReverbStd.c:
+	.text       start:0x803C20C0 end:0x803C2160
+	.sdata2     start:0x804859A0 end:0x804859A8
+
+revolution/AXFX/AXFXReverbStdExp.c:
+	.text       start:0x803C2160 end:0x803C2CA0
+	.sdata2     start:0x804859A8 end:0x804859E8
+	.data       start:0x804EDAC0 end:0x804EDB50
+
+revolution/AXFX/AXFXHooks.c:
+	.text       start:0x803C2CA0 end:0x803C2CF0
+	.sdata      start:0x804BC2C8 end:0x804BC2D0
+
+revolution/BTE/gki_buffer.c:
+	.text       start:0x803C2CF0 end:0x803C37F0
 
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x80460B24 end:0x80460B84

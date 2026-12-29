@@ -49,16 +49,15 @@ static OSAlarm PlayRecordAlarm;
 static void PlayRecordCallback(s32 result, NANDCommandBlock* block);
 
 static u32 RecordCheckSum(const OSPlayRecord* playRec) {
-    return 0;
-    // int i;
-    // const u32* ptr = (const u32*)&playRec->titleName;
-    // u32 checksum = 0;
+    int i;
+    const u32* ptr = (const u32*)&playRec->titleName;
+    u32 checksum = 0;
 
-    // for (i = 0; i < (sizeof(OSPlayRecord) / sizeof(u32)) - 1; i++) {
-    //     checksum += *ptr++;
-    // }
+    for (i = 0; i < (sizeof(OSPlayRecord) / sizeof(u32)) - 1; i++) {
+        checksum += *ptr++;
+    }
 
-    // return checksum;
+    return checksum;
 }
 
 // Likely a result of __OSCreatePlayRecord

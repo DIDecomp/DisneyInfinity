@@ -207,8 +207,8 @@ u32 __OSGetDiscState(void) {
     __DVDPrepareReset();
     __OSReadStateFlags(&stateFlags);
 
-    stateFlags.discState = GetDiscState(stateFlags.discState);
-    stateFlags.shutdown = 2;
+    stateFlags.lastDiscState = GetDiscState(stateFlags.lastDiscState);
+    stateFlags.lastShutdown = 2;
     __OSClearRTCFlags();
     __OSWriteStateFlags(&stateFlags);
     OSDisableScheduler();
@@ -233,12 +233,12 @@ void OSShutdownSystem(void) {
     __OSUnRegisterStateEvent();
     __DVDPrepareReset();
     __OSReadStateFlags(&stateFlags);
-    stateFlags.discState = GetDiscState(stateFlags.discState);
+    stateFlags.lastDiscState = GetDiscState(stateFlags.lastDiscState);
 
     if (idleMode.wc24 == TRUE) {
-        stateFlags.shutdown = 5;
+        stateFlags.lastShutdown = 5;
     } else {
-        stateFlags.shutdown = 1;
+        stateFlags.lastShutdown = 1;
     }
 
     __OSClearRTCFlags();
@@ -286,8 +286,8 @@ void OSRestart(u32 code) {
 static void ReturnToMenuFail(void) {
     OSStateFlags stateFlags;
     __OSReadStateFlags(&stateFlags);
-    stateFlags.discState = 2;
-    stateFlags.shutdown = 3;
+    stateFlags.lastDiscState = 2;
+    stateFlags.lastShutdown = 3;
 
     __OSClearRTCFlags();
     __OSWriteStateFlags(&stateFlags);
@@ -312,9 +312,9 @@ void __OSReturnToMenu(u32 val) {
     __DVDPrepareReset();
 
     __OSReadStateFlags(&stateFlags);
-    stateFlags.discState = GetDiscState(stateFlags.discState);
-    stateFlags.shutdown = 3;
-    stateFlags.BYTE_0x7 = val;
+    stateFlags.lastDiscState = GetDiscState(stateFlags.lastDiscState);
+    stateFlags.lastShutdown = 3;
+    stateFlags.menuMode = val;
 
     __OSClearRTCFlags();
     __OSWriteStateFlags(&stateFlags);
@@ -333,7 +333,7 @@ void __OSReturnToMenu(u32 val) {
 
     memset(view, 0, sizeof(ESTicketView));
     if (!ESP_DiGetTicketView(NULL, view) && OSPlayTimeIsLimited()) {
-        ptt = NULL;
+        ptt = OSPLAYTIME_PERMANENT;
         ptval = -1;
         __OSGetPlayTime(view, &ptt, &ptval);
         if (ptval == 0) {

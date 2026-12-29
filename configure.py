@@ -251,21 +251,30 @@ cflags_rel = [
 
 cflags_game = [
     *cflags_base,
+    "-lang c++",
     "-O4,s",
     "-use_lmw_stmw on",
     "-func_align=16",
-    "-str pool",
+    "-str pool,readonly,reuse",
 ]
 
 config.linker_version = "Wii/1.7"
 
+cflags_dolphin_wii = [
+    *cflags_base,
+    "-func_align 16",
+    "-ipa file",
+    "-fp_contract off",
+    "-i include/stl/internal",
+    "-i include/revolution/BTE",
+]
 
 # Helper function for Dolphin libraries
 def DolphinLibWii(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
         "lib": lib_name,
         "mw_version": "Wii/1.0",
-        "cflags": [*cflags_base, "-func_align 16"],
+        "cflags": cflags_dolphin_wii,
         "progress_category": "sdk",
         "objects": objects,
     }
@@ -329,7 +338,7 @@ config.libs = [
         Object(NonMatching, "revolution/OS/OSExec.c"),
         Object(NonMatching, "revolution/OS/OSFatal.c"),
         Object(NonMatching, "revolution/OS/OSFont.c"),
-        Object(NonMatching, "revolution/OS/OSInterrupt.c"),
+        Object(Matching, "revolution/OS/OSInterrupt.c"),
         Object(NonMatching, "revolution/OS/OSLink.c"),
         Object(Matching, "revolution/OS/OSMessage.c"),
         Object(NonMatching, "revolution/OS/OSMemory.c"),
@@ -346,10 +355,46 @@ config.libs = [
         Object(Matching, "revolution/OS/time.dolphin.c"),
         Object(NonMatching, "revolution/OS/OSPlayRecord.c"),
         Object(Matching, "revolution/OS/OSStateFlags.c"),
-        Object(Matching, "revolution/OS/OSNet.c"),
+        Object(Matching, "revolution/OS/OSNet.c", extra_cflags=["-ipa function"]),
+        Object(Matching, "revolution/OS/OSNandbootInfo.c"),
+        Object(Matching, "revolution/OS/OSPlayTime.c"),
+        Object(Matching, "revolution/OS/OSLaunch.c"),
     ]),
     DolphinLibGC("OS", [
         Object(Matching, "revolution/OS/OSUtf.c"),
+    ]),
+    DolphinLibWii("NET", [
+        Object(Matching, "revolution/NET/crc.c"),
+    ]),
+    DolphinLibWii("AI", [
+        Object(Matching, "revolution/AI/ai.c"),
+    ]),
+    DolphinLibWii("ARC", [
+        Object(Matching, "revolution/ARC/arc.c"),
+    ]),
+    DolphinLibWii("AX", [
+        Object(Matching, "revolution/AX/AX.c"),
+        Object(Matching, "revolution/AX/AXAlloc.c"),
+        Object(NonMatching, "revolution/AX/AXAux.c"),
+        Object(Matching, "revolution/AX/AXCL.c"),
+        Object(Matching, "revolution/AX/AXOut.c"),
+        Object(Matching, "revolution/AX/AXSPB.c"),
+        Object(Matching, "revolution/AX/AXVPB.c"),
+        Object(Matching, "revolution/AX/AXProf.c"),
+        Object(Matching, "revolution/AX/AXComp.c"),
+        Object(Matching, "revolution/AX/DSPCode.c"),
+    ]),
+    DolphinLibWii("AXFX", [
+        Object(Matching, "revolution/AXFX/AXFXReverbHi.c"),
+        Object(Matching, "revolution/AXFX/AXFXReverbHiDpl2.c"),
+        Object(Matching, "revolution/AXFX/AXFXReverbHiExp.c"),
+        Object(Matching, "revolution/AXFX/AXFXReverbHiExpDpl2.c"),
+        Object(Matching, "revolution/AXFX/AXFXReverbStd.c"),
+        Object(Matching, "revolution/AXFX/AXFXReverbStdExp.c"),
+        Object(Matching, "revolution/AXFX/AXFXHooks.c"),
+    ]),
+    DolphinLibWii("BTE", [
+        Object(Matching, "revolution/BTE/gki_buffer.c"),
     ]),
     DolphinLibWii("NWC24", [
         Object(NonMatching, "revolution/NWC24/NWC24System.c"),
@@ -360,7 +405,8 @@ config.libs = [
         "cflags": cflags_game,
         "progress_category": "game",
         "objects": [
-            Object(NonMatching, "infinity/main.c")
+            Object(NonMatching, "infinity/unk_008000.c"),
+            Object(NonMatching, "infinity/main.c"),
         ],
     }
 ]

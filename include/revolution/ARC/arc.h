@@ -1,9 +1,10 @@
 #ifndef RVL_SDK_ARC_H
 #define RVL_SDK_ARC_H
-#include <revolution/types.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+#include <revolution/types.h>
 
 /**
  * Modified from decompilation by riidefi in WiiCore
