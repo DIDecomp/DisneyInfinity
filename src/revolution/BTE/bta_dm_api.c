@@ -24,7 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-/* Further changes made by CreateSource for this repo */
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
 #include "bt_target.h" // BTA_DM_REMOTE_DEVICE_NAME_LENGTH
 #include "bt_types.h"

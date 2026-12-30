@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -35,6 +34,9 @@
 #include "sdp_int.h"
 #include "sdpdefs.h"
 #include "wbt_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid,
                                 UINT16 uuid_len, int nest_level);

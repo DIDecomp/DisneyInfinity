@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
 #include "bt_trace.h"
 #include "bt_types.h"
@@ -37,6 +36,9 @@
 #include "port_api.h"
 #include "port_int.h"
 #include "rfcdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void rfc_port_sm_state_closed(tPORT *p_port, UINT16 event, void *p_data);
 static void rfc_port_sm_sabme_wait_ua(tPORT *p_port, UINT16 event, void *p_data);

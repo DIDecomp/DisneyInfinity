@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -37,6 +36,9 @@
 #include "l2c_api.h"
 #include "sdp_api.h"
 #include "sdpdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static UINT8 const sdp_base_uuid[LEN_UUID_128] =
 {
