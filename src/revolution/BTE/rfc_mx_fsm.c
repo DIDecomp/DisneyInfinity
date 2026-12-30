@@ -26,8 +26,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
 #include "bt_trace.h"
 #include "bt_types.h"
@@ -37,6 +36,9 @@
 #include "l2cdefs.h"
 #include "port_int.h"
 #include "rfcdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 #define L2CAP_SUCCESS	0
 

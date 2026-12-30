@@ -507,6 +507,69 @@ revolution/BTE/l2c_utils.c:
 	.sdata      start:0x804BC350 end:0x804BC360
 	.data       start:0x804F1E50 end:0x804F1F38
 
+revolution/BTE/port_api.c:
+	.text       start:0x803E49BC end:0x803E4A0C
+
+revolution/BTE/port_rfc.c:
+	.text       start:0x803E4A0C end:0x803E5E08
+	.data       start:0x804F1F38 end:0x804F2268
+
+revolution/BTE/port_utils.c:
+	.text       start:0x803E5E08 end:0x803E63E0
+	.data       start:0x804F2268 end:0x804F23B0
+
+revolution/BTE/rfc_l2cap_if.c:
+	.text       start:0x803E63E0 end:0x803E6D14
+	.data       start:0x804F23B0 end:0x804F24F0
+
+revolution/BTE/rfc_mx_fsm.c:
+	.text       start:0x803E6D14 end:0x803E7958
+	.data       start:0x804F24F0 end:0x804F27A8
+
+revolution/BTE/rfc_port_fsm.c:
+	.text       start:0x803E7958 end:0x803E8AF8
+	.data       start:0x804F27A8 end:0x804F2AD0
+
+revolution/BTE/rfc_port_if.c:
+	.text       start:0x803E8AF8 end:0x803E9024
+	.bss        start:0x805B8A68 end:0x805B8E80
+
+revolution/BTE/rfc_ts_frames.c:
+	.text       start:0x803E9024 end:0x803EA66C
+	.sdata      start:0x804BC360 end:0x804BC370
+	.data       start:0x804F2AD0 end:0x804F2BA8
+
+revolution/BTE/rfc_utils.c:
+	.text       start:0x803EA66C end:0x803EAE4C
+	.rodata     start:0x804B7D78 end:0x804B7E78
+	.data       start:0x804F2BA8 end:0x804F2C38
+
+revolution/BTE/sdp_api.c:
+	.text       start:0x803EAE4C end:0x803EBCB4
+	.data       start:0x804F2C38 end:0x804F2C88
+
+revolution/BTE/sdp_db.c:
+	.text       start:0x803EBCB4 end:0x803EC980
+	.data       start:0x804F2C88 end:0x804F2D20
+
+revolution/BTE/sdp_discovery.c:
+	.text       start:0x803EC980 end:0x803EDBF8
+	.data       start:0x804F2D20 end:0x804F2E80
+
+revolution/BTE/sdp_main.c:
+	.text       start:0x803EDBF8 end:0x803EE764
+	.data       start:0x804F2E80 end:0x804F31E0
+	.bss        start:0x805B8E80 end:0x805BD4C0
+
+revolution/BTE/sdp_server.c:
+	.text       start:0x803EE764 end:0x803EF474
+	.data       start:0x804F31E0 end:0x804F3220
+
+revolution/BTE/sdp_utils.c:
+	.text       start:0x803EF474 end:0x803F04C0
+	.rodata     start:0x804B7E78 end:0x804B7E88
+	.data       start:0x804F3220 end:0x804F3318
+
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x80460B24 end:0x80460B84
 	.sbss       start:0x804BD708 end:0x804BD710

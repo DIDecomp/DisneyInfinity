@@ -1,16 +1,3 @@
-#include "bt_target.h"
-#include "bt_trace.h"
-#include "bt_types.h"
-#include "btu.h"
-#include "data_types.h"
-#include "gki.h"
-#include "l2c_api.h"
-#include "port_api.h"
-#include "port_int.h"
-#include "rfc_int.h"
-#include "rfcdefs.h"
-#include <string.h>
-
 /* Original source:
  * bluedroid <android.googlesource.com/platform/external/bluetooth/bluedroid>
  * stack/rfcomm/rfc_utils.c
@@ -35,6 +22,22 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo (DIDecomp) */
+
+#include "bt_target.h"
+#include "bt_trace.h"
+#include "bt_types.h"
+#include "btu.h"
+#include "data_types.h"
+#include "gki.h"
+#include "l2c_api.h"
+#include "port_api.h"
+#include "port_int.h"
+#include "rfc_int.h"
+#include "rfcdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static UINT8 const rfc_crctable[256] =
 {

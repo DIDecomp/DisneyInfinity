@@ -1,5 +1,3 @@
-#include "sdp_api.h"
-
 /* Original source:
  * bluedroid <android.googlesource.com/platform/external/bluetooth/bluedroid>
  * stack/sdp/sdp_api.c
@@ -24,8 +22,9 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
+/* Further changes made by CreateSource for this repo (DIDecomp) */
 
-#include <string.h>
+#include "sdp_api.h"
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -34,6 +33,9 @@
 
 #include "sdpdefs.h"
 #include "sdp_int.h"
+
+#define IS_BTE
+#include <string.h>
 
 static BOOLEAN sdp_fill_proto_elem(tSDP_DISC_ATTR *p_attr, UINT16 layer_uuid,
                                    tSDP_PROTOCOL_ELEM *p_elem);
