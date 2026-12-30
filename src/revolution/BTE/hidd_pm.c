@@ -1,15 +1,14 @@
 #include "hidd_int.h"
 
-#include <string.h>
-
-#include <decomp.h>
-
 #include "data_types.h"
 
 #include "btm_api.h"
 #include "btu.h"
 #include "gki.h"
 #include "hidd_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static tHID_DEV_PWR_MD const pwr_modes[3] =
 {

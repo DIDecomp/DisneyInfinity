@@ -1,7 +1,5 @@
 #include "btm_api.h"
 
-#include <string.h>
-
 #include "bt_target.h"
 #include "bt_types.h"
 #include "data_types.h"
@@ -10,6 +8,9 @@
 #include "btu.h" // btu_stop_timer
 #include "sdp_api.h"
 #include "sdpdefs.h" // UUID_SERVCLASS_PUBLIC_BROWSE_GROUP
+
+#define IS_BTE
+#include <string.h>
 
 static void btm_disc_compl_cb(UINT16 result);
 

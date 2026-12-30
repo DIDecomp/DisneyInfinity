@@ -24,9 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
-
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -41,6 +39,9 @@
 #include "hidh_int.h"
 #include "sdp_api.h"
 #include "sdpdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void hidh_search_callback(UINT16 sdp_result);
 

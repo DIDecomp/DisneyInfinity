@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_types.h"
@@ -33,6 +32,9 @@
 
 #include "btm_int.h"
 #include "hcidefs.h" // tHCI_HANDLE
+
+#define IS_BTE
+#include <string.h>
 
 static tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 

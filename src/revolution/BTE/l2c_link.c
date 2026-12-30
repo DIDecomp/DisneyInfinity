@@ -24,9 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <stddef.h>
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -41,6 +39,10 @@
 #include "hcimsgs.h"
 #include "l2c_api.h"
 #include "l2cdefs.h"
+
+#define IS_BTE
+#include <stddef.h>
+#include <string.h>
 
 #define L2C_LINK_SEND_ACL_DATA(x)	HCI_ACL_DATA_TO_LOWER(x)
 

@@ -1,9 +1,5 @@
 #include "hidd_api.h"
 
-#include <string.h>
-
-#include <decomp.h> // ARRAY_LENGTH
-
 #include "bt_trace.h"
 #include "bt_types.h"
 #include "data_types.h"
@@ -14,6 +10,9 @@
 #include "hiddefs.h"
 #include "hidd_int.h"
 #include "sdp_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static UINT8 const HidDevLangList[8] = {53, 6, 9, 4, 9, 9, 1, 0};
 

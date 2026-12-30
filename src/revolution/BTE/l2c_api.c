@@ -24,11 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <stddef.h>
-#include <string.h>
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -41,6 +37,10 @@
 #include "hcidefs.h"
 #include "l2cdefs.h"
 #include "l2c_int.h"
+
+#define IS_BTE
+#include <stddef.h>
+#include <string.h>
 
 BOOLEAN L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *p_cb_info)
 {

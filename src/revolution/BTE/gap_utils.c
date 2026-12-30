@@ -24,10 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_trace.h"
 #include "bt_types.h"
@@ -36,6 +33,9 @@
 #include "btm_api.h"
 #include "profiles_api.h"
 #include "gap_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void btm_cback(UINT16 index, void *p_data);
 

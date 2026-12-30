@@ -24,11 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <stddef.h>
-#include <string.h>
-
-#include <decomp.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -41,6 +37,10 @@
 #include "gki.h"
 #include "hcidefs.h"
 #include "hcimsgs.h"
+
+#define IS_BTE
+#include <stddef.h>
+#include <string.h>
 
 static void btm_clr_inq_result_flt(void);
 static BOOLEAN btm_inq_find_bdaddr(BD_ADDR p_bda);
@@ -287,11 +287,11 @@ tBTM_STATUS BTM_SetPeriodicInquiryMode(tBTM_INQ_PARMS *p_inqparms,
 	tBTM_STATUS status;
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
 
-	BTM_TRACE(API,
-	          "BTM_SetPeriodicInquiryMode: mode: %d, dur: %d, rsps: %d, flt: "
-	          "%d, min: %d, max: %d",
-	          p_inqparms->mode, p_inqparms->duration, p_inqparms->max_resps,
-	          p_inqparms->filter_cond_type, min_delay, max_delay);
+	// BTM_TRACE(API,
+	//           "BTM_SetPeriodicInquiryMode: mode: %d, dur: %d, rsps: %d, flt: "
+	//           "%d, min: %d, max: %d",
+	//           p_inqparms->mode, p_inqparms->duration, p_inqparms->max_resps,
+	//           p_inqparms->filter_cond_type, min_delay, max_delay);
 
 	if (!BTM_IsDeviceUp())
 		return BTM_WRONG_MODE;
@@ -353,7 +353,7 @@ tBTM_STATUS BTM_CancelPeriodicInquiry(void)
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
 	tBTM_STATUS status = BTM_SUCCESS;
 
-	BTM_TRACE(API, "BTM_CancelPeriodicInquiry called");
+	// BTM_TRACE(API, "BTM_CancelPeriodicInquiry called");
 
 	if (!BTM_IsDeviceUp())
 		return BTM_WRONG_MODE;

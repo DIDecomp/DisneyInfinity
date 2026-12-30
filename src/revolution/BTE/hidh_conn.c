@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -42,6 +41,9 @@
 #include "hidh_api.h"
 #include "l2c_api.h"
 #include "l2cdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 
 static void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid,

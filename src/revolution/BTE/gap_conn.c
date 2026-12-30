@@ -24,9 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <stddef.h> // NULL
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -40,6 +38,10 @@
 #include "l2cdefs.h"
 #include "l2c_api.h"
 #include "profiles_api.h"
+
+#define IS_BTE
+#include <stddef.h> // NULL
+#include <string.h>
 
 static void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm,
                             UINT8 l2cap_id);

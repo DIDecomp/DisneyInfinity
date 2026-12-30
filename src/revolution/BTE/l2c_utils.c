@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "gki_target.h"
 #include "bt_target.h"
@@ -40,6 +39,9 @@
 #include "hcimsgs.h"
 #include "l2c_api.h"
 #include "l2cdefs.h"
+
+#define IS_BTE
+#include <string.h>
 
 tL2C_LCB *l2cu_allocate_lcb(BD_ADDR p_bd_addr)
 {
