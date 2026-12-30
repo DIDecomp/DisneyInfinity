@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -39,6 +38,9 @@
 #include "hcimsgs.h"
 #include "l2cdefs.h"
 #include "l2c_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void process_l2cap_cmd(tL2C_LCB *p_lcb, UINT8 *p, UINT16 pkt_len);
 

@@ -1,7 +1,5 @@
 #include "hidd_int.h"
 
-#include <string.h>
-
 #include "bt_trace.h"
 #include "bt_types.h"
 #include "data_types.h"
@@ -13,6 +11,9 @@
 #include "hidd_api.h"
 #include "hiddefs.h"
 #include "l2c_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static void hidd_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid,
                                    UINT16 psm, UINT8 l2cap_id);

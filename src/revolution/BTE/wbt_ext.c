@@ -1,14 +1,13 @@
 #include "wbt_api.h"
 
-#include <string.h>
-
-#include <decomp.h> // ARRAY_LENGTH
-
 #include "data_types.h"
 
 #include "hcidefs.h" // LMP_COMPID_BROADCOM
 #include "sdpdefs.h"
 #include "sdp_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 BOOLEAN WBT_ExtCreateRecord(void)
 {

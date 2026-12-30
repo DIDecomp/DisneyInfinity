@@ -88,6 +88,8 @@ Building
   ninja
   ```
 
+  !! Note: currently, building is only enabled for the DOL, not the REL, due to slow build times. If this is annoying, it's recommended to build the REL once, then redisable it so builds don't take upwards of 5 minutes.
+
 Diffing
 =======
 

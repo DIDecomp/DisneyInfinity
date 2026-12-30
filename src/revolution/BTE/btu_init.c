@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_types.h"
 #include "data_types.h"
@@ -34,6 +33,9 @@
 #include "hcidefs.h"
 #include "l2c_int.h"
 #include "sdp_int.h"
+
+#define IS_BTE
+#include <string.h>
 
 BD_ADDR const BT_BD_ANY = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 

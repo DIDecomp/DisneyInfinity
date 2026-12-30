@@ -1,7 +1,5 @@
 #include "hidd_int.h"
 
-#include <string.h>
-
 #include "bt_trace.h"
 #include "bt_types.h"
 #include "data_types.h"
@@ -9,6 +7,9 @@
 #include "btu.h"
 #include "hiddefs.h"
 #include "hidd_api.h"
+
+#define IS_BTE
+#include <string.h>
 
 static tHID_STATUS hidd_no_conn_proc_evt(UINT8 event, void *p_data);
 static tHID_STATUS hidd_connecting_proc_evt(UINT8 event, void *p_data);

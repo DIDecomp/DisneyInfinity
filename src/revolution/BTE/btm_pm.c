@@ -24,8 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_trace.h"
@@ -36,6 +35,9 @@
 #include "gki.h"
 #include "hcidefs.h"
 #include "hcimsgs.h"
+
+#define IS_BTE
+#include <string.h>
 
 #define BTM_PM_STORED_MASK		0x80
 

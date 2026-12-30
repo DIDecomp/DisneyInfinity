@@ -24,10 +24,7 @@
  ******************************************************************************/
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-#include <string.h>
-
-#include <decomp.h> // ARRAY_LENGTH
+/* Further changes made by CreateSource for this repo */
 
 #include "bt_target.h"
 #include "bt_types.h"
@@ -35,6 +32,9 @@
 
 #include "hcidefs.h"
 #include "btu.h"
+
+#define IS_BTE
+#include <string.h>
 
 BOOLEAN btsnd_hcic_inquiry(LAP const inq_lap, UINT8 duration,
                            UINT8 response_cnt)

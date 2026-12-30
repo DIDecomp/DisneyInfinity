@@ -25,11 +25,12 @@
 
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
 
-#include <string.h> // memset
-
 #include "bt_trace.h"
 
 #include "btm_api.h" // BTM_SEC_MODE_SERVICE
+
+#define IS_BTE
+#include <string.h> // memset
 
 tBTM_CB btm_cb;
 

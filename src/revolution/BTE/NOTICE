@@ -41,3 +41,10 @@ There are some common modifications made for this repository:
 - Adding missing types.
 
 - KoopTheKoopa
+
+--------------------------------------------------------------------------------
+
+This repository does the bare minimum to ensure this library can compile with this repository, including:
+- Removing include paths established from its previous repository
+- Adding IS_BTE definitions in files to remove conflicts with TRUE and FALSE
+- Minor changes to the code in unused functions to make diffing data more accurate
